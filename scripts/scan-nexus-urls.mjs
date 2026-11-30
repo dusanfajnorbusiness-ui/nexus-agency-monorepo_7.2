@@ -1,3 +1,14 @@
+
+/* eslint-disable no-undef */
+
+// ============================================================================
+// 👑 PROJECT NEXUS — NEXUS AGENCY EDITION (SYS03 MASTER DATASET V20.95)
+// Súbor: scripts/scan-nexus-urls.mjs
+// Status: 100% GROUNDED // AUTONOMOUS AGENCY URL CRAWLER & SITEMAP GENERATOR
+// Core Version: AGENCY-SCANNER V20.95_STABLE
+// Autor: Dušan Fajnor @nexus-core2Mb (CyberTech Architect)
+// ============================================================================
+
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -8,27 +19,19 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 
 console.log(
   "\x1b[36m%s\x1b[0m",
-  "👑 [NEXUS CRAWLER]: Štartujem autonómny sken projektu...",
+  "👑 [NEXUS AGENCY CRAWLER]: Štartujem autonómny sken infraštruktúry agentúry...",
 );
 
-const BASE_URL = "https://projekt-nexus.sk";
-const AGENCY_URL = "https://agency.projekt-nexus.sk";
-const ADMIN_URL = "https://admin.projekt-nexus.sk";
+const AGENCY_BASE_URL = "https://agency.projekt-nexus.sk";
 
-// 1. KANONICKÁ DÁTOVÁ MATRICA PRE 12 KATEGÓRIÍ
+// 1. KANONICKÁ DÁTOVÁ MATRICA PRE NEXUS AGENCY
 const categories = {
-  HomePage: new Set(),
-  Blog: new Set(),
-  Operators: new Set(),
-  "Shop/Nexus Shop": new Set(),
-  "Shop/Videos Media": new Set(),
-  "Shop/Audios Media": new Set(),
-  "Shop/Images Media": new Set(),
-  "Shop/Documnets Media": new Set(),
-  "Shop/Apps Media": new Set(),
-  Settings: new Set(),
-  Admin: new Set(),
-  Agency: new Set(),
+  "Main Nodes (Home & Entry)": new Set(),
+  "Agency Services (18x B2B Inžiniering)": new Set(),
+  "Operations & Workflow (Ghost-Mode)": new Set(),
+  "Client Zone & Identity (Uplink)": new Set(),
+  "Knowledge & Transmission (Blog)": new Set(),
+  "Legal & SLA Guarantees": new Set(),
 };
 
 // 🛡️ POMOCNÁ FUNKCIA: BEZPEČNÉ ČÍTANIE SÚBORU
@@ -40,152 +43,100 @@ function readFileSafe(relPath) {
   return "";
 }
 
-// 🛡️ POMOCNÁ FUNKCIA: ZARADENIE URL DO KATEGÓRIE
-function categorizeUrl(url) {
-  const lower = url.toLowerCase();
+// 🛡️ POMOCNÁ FUNKCIA: KATEGORIZÁCIA URL PRE AGENCY
+function categorizeAgencyUrl(url) {
+  const clean = url.replace(AGENCY_BASE_URL, "");
 
-  if (lower.includes("admin.projekt-nexus.sk") || lower.includes("/admin")) {
-    categories["Admin"].add(url);
-  } else if (
-    lower.includes("agency.projekt-nexus.sk") ||
-    lower.includes("/agency")
-  ) {
-    categories["Agency"].add(url);
-  } else if (lower.includes("/shop/videos")) {
-    categories["Shop/Videos Media"].add(url);
-  } else if (lower.includes("/shop/audios")) {
-    categories["Shop/Audios Media"].add(url);
-  } else if (lower.includes("/shop/images")) {
-    categories["Shop/Images Media"].add(url);
-  } else if (lower.includes("/shop/documents")) {
-    categories["Shop/Documnets Media"].add(url);
-  } else if (lower.includes("/shop/apps")) {
-    categories["Shop/Apps Media"].add(url);
-  } else if (lower.includes("/shop")) {
-    categories["Shop/Nexus Shop"].add(url);
-  } else if (lower.includes("/blog")) {
-    categories["Blog"].add(url);
-  } else if (lower.includes("/operator")) {
-    categories["Operators"].add(url);
-  } else if (lower.includes("/settings")) {
-    categories["Settings"].add(url);
+  if (clean === "" || clean === "/" || clean === "/home") {
+    categories["Main Nodes (Home & Entry)"].add(url);
+  } else if (clean.includes("srv=") || clean.includes("/service")) {
+    categories["Agency Services (18x B2B Inžiniering)"].add(url);
+  } else if (clean.includes("/organizer") || clean.includes("/settings") || clean.includes("/operators")) {
+    categories["Operations & Workflow (Ghost-Mode)"].add(url);
+  } else if (clean.includes("/login") || clean.includes("/uplink")) {
+    categories["Client Zone & Identity (Uplink)"].add(url);
+  } else if (clean.includes("/blog")) {
+    categories["Knowledge & Transmission (Blog)"].add(url);
+  } else if (clean.includes("/vop") || clean.includes("/privacy")) {
+    categories["Legal & SLA Guarantees"].add(url);
   } else {
-    categories["HomePage"].add(url);
+    categories["Main Nodes (Home & Entry)"].add(url);
   }
 }
 
 // ============================================================================
-// 🔍 FÁZA 1: SKEN ROUTINGU V APP.JSX (AUTODETEKCIA VŠETKÝCH TRÁS)
+// 🔍 FÁZA 1: SKEN ROUTINGU V APP.JSX
 // ============================================================================
-const appJsxContent = readFileSafe("src/App.jsx") || readFileSafe("App.jsx");
+const appJsxCandidates = [
+  "src/App.jsx",
+  "apps/agency/src/App.jsx",
+  "App.jsx",
+];
+
+let appJsxContent = "";
+for (const cand of appJsxCandidates) {
+  appJsxContent = readFileSafe(cand);
+  if (appJsxContent) {
+    console.log("\x1b[32m%s\x1b[0m", `✔ [App.jsx]: Nájdený a načítaný z ${cand}`);
+    break;
+  }
+}
 
 if (appJsxContent) {
-  // Regex na zachytenie <Route path="..." />
   const routeRegex = /<Route[^>]*path=["']([^"']+)["']/g;
   let match;
   let routesFound = 0;
 
   while ((match = routeRegex.exec(appJsxContent)) !== null) {
-    const rawPath = match;
+    const rawPath = String(match || "").trim();
     if (rawPath && rawPath !== "*") {
       const cleanPath = rawPath.startsWith("/") ? rawPath : `/${rawPath}`;
-      // Ignorujeme dynamické parametre typu :id, tie nahradia skutočné dáta z Fázy 2
       if (!cleanPath.includes(":")) {
-        categorizeUrl(`${BASE_URL}${cleanPath}`);
+        categorizeAgencyUrl(`${AGENCY_BASE_URL}${cleanPath}`);
         routesFound++;
       }
     }
   }
   console.log(
     "\x1b[32m%s\x1b[0m",
-    `✔ [App.jsx]: Zoskenovaných ${routesFound} statických trás.`,
-  );
-} else {
-  console.log(
-    "\x1b[33m%s\x1b[0m",
-    "⚠ [App.jsx]: Súbor nenájdený v koreni ani v src/.",
+    `✔ [App.jsx]: Zoskenovaných ${routesFound} definovaných trás.`,
   );
 }
 
 // ============================================================================
-// 🔍 FÁZA 2: DYNAMICKÝ SKEN DÁTOVÝCH REGISTROV (ID POUŽITÉ V SHOPE A PRODUKTOCH)
+// 🔍 FÁZA 2: SKEN SEO REGISTRA A 18 SLUŽIEB
 // ============================================================================
-function scanDataFolder(dirRelPath) {
-  const fullDir = path.join(ROOT_DIR, dirRelPath);
-  if (!fs.existsSync(fullDir)) return;
-
-  const files = fs.readdirSync(fullDir, { recursive: true });
-
-  files.forEach((file) => {
-    if (
-      typeof file === "string" &&
-      (file.endsWith(".js") || file.endsWith(".json") || file.endsWith(".jsx"))
-    ) {
-      const content = fs.readFileSync(path.join(fullDir, file), "utf-8");
-
-      // 1. Zber Audio ID (AUDIO_CODM_...)
-      const audioMatches = content.match(/AUDIO_CODM_[A-Za-z0-9_-]+/g);
-      if (audioMatches) {
-        audioMatches.forEach((id) =>
-          categorizeUrl(`${BASE_URL}/shop/audios?audio=${id}`),
-        );
+const seoRegistryPath = path.join(ROOT_DIR, "shared/src/data/seoRegistry.js");
+if (fs.existsSync(seoRegistryPath)) {
+  const content = fs.readFileSync(seoRegistryPath, "utf-8");
+  
+  // Zachytenie kľúčov v SEO_REGISTRY
+  const keyMatches = content.match(/["'](\/[a-zA-Z0-9_\-\.\/]+)["']\s*:/g);
+  if (keyMatches) {
+    keyMatches.forEach((m) => {
+      const cleanKey = m.replace(/["':\s]/g, "");
+      if (cleanKey !== "/404.html") {
+        categorizeAgencyUrl(`${AGENCY_BASE_URL}${cleanKey}`);
       }
-
-      // 2. Zber Avatar ID (AVATAR_BOT_...)
-      const avatarMatches = content.match(/AVATAR_BOT_[A-Za-z0-9_-]+/g);
-      if (avatarMatches) {
-        avatarMatches.forEach((id) =>
-          categorizeUrl(`${BASE_URL}/shop/images?avatar=${id}`),
-        );
-      }
-
-      // 3. Zber Kampaní Shopu a Dokumentov (id: "32..." alebo "CAMP_...")
-      const idMatches = content.match(/id:\s*["']([^"']+)["']/g);
-      if (idMatches) {
-        idMatches.forEach((m) => {
-          const rawId = m
-            .replace(/id:\s*["']/, "")
-            .replace(/["']/, "")
-            .trim();
-          if (rawId.startsWith("32")) {
-            categorizeUrl(`${BASE_URL}/shop/documents/all/${rawId}`);
-          } else if (
-            rawId.startsWith("CAMP_33") ||
-            rawId.startsWith("CAMP_34") ||
-            rawId.startsWith("CAMP_35")
-          ) {
-            categorizeUrl(`${BASE_URL}/shop/apps/all/${rawId}`);
-          } else if (rawId.startsWith("CAMP_")) {
-            categorizeUrl(`${BASE_URL}/shop/shop/all/${rawId}`);
-          }
-        });
-      }
-
-      // 4. Zber Dimenzií (ID00 - ID15)
-      const dimMatches = content.match(/ID(0|1)/g);
-      if (dimMatches) {
-        dimMatches.forEach((dim) => {
-          categorizeUrl(`${BASE_URL}/${dim}`);
-          categorizeUrl(`${BASE_URL}/blog?cat=${dim}`);
-        });
-      }
-    }
-  });
+    });
+  }
 }
 
-// Prehľadáme všetky priečinky s dátami
-scanDataFolder("src/data");
-scanDataFolder("src/components/shop");
-scanDataFolder("src/database");
+// Doplnenie 18 B2B inžinierskych služieb (SRV_01 až SRV_18)
+for (let i = 1; i <= 18; i++) {
+  const srvId = `SRV_${i.toString().padStart(2, "0")}`;
+  categorizeAgencyUrl(`${AGENCY_BASE_URL}/?srv=${srvId}`);
+}
 
 // ============================================================================
 // 📄 FÁZA 3: EXPORT DO FORMÁTOVANÉHO MARKDOWNU
 // ============================================================================
 let totalCount = 0;
-let md = `# 👑 NEXUS OS & NEXUS AGENCY // AUTONOMOUS MASTER SITEMAP\n`;
+let md = `# 👑 NEXUS AGENCY // MASTER B2B SITEMAP & URL REGISTER\n`;
 md += `> **Generované skenerom:** \`scripts/scan-nexus-urls.mjs\`\n`;
-md += `> **Dátum:** ${new Date().toLocaleString("sk-SK")}\n`;
-md += `> **Pravidlo:** Žiadne hardkódené URL zoznamy (100% dynamický sken zdrojákov)\n\n`;
+md += `> **Dátum skenu:** ${new Date().toLocaleString("sk-SK")}\n`;
+md += `> **Cieľová subdoména:** \`${AGENCY_BASE_URL}\`\n`;
+md += `> **Kánon:** Nadštandard V20 // Zero Broken Links\n\n`;
 md += `***\n\n`;
 
 for (const [catName, urlSet] of Object.entries(categories)) {
@@ -196,20 +147,21 @@ for (const [catName, urlSet] of Object.entries(categories)) {
     md += `_Žiadne detegované trasy v tejto kategórii._\n\n`;
   } else {
     urlList.forEach((u) => {
-      md += `- [ ] \`\${u}\`\n`;
+      md += `- [ ] \`${u}\`\n`;
     });
     md += `\n`;
   }
 }
 
-const outputPath = path.join(ROOT_DIR, "NEXUS_MASTER_SITEMAP.md");
+const outputPath = path.join(ROOT_DIR, "NEXUS_AGENCY_SITEMAP.md");
 fs.writeFileSync(outputPath, md, "utf-8");
 
 console.log(
   "\x1b[32m%s\x1b[0m",
-  `\n✅ HOTOVO! Zoskenovaných celkovo ${totalCount} unikátnych URL adries.`,
+  `\n✅ HOTOVO! Zoskenovaných celkovo ${totalCount} kánonických URL adries pre Nexus Agency.`,
 );
 console.log(
   "\x1b[35m%s\x1b[0m",
-  `📁 Výsledný súbor bol uložený do: NEXUS_MASTER_SITEMAP.md\n`,
+  `📁 Výsledný sitemap register bol uložený do: NEXUS_AGENCY_SITEMAP.md\n`,
 );
+

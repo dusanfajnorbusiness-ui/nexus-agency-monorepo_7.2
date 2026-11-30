@@ -16,7 +16,7 @@ import React, { useMemo } from "react";
 const TIER_COLOR_MAP = {
   ALL: "#00F3FF",
   FREE: "#00F3FF",
-  FREEMIUM: "#00F3FF",
+  FREEMIUM: "#6B7280", // Dymová sivá (Anonymný Hosť)
   PROMIUM: "#39FF14",
   PRO: "#39FF14",
   OMEGAMIUM: "#FFD700",
