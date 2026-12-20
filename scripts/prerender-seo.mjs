@@ -94,6 +94,7 @@ function generateV20MetaPackage(
     <meta property="og:image" content="${image}" />
     <meta property="og:image:width" content="${imageWidth}" />
     <meta property="og:image:height" content="${imageHeight}" />
+    <meta property="og:image:alt" content="${cleanTitle}" />
     <meta property="og:image:type" content="${imageType}" />
 
     <!-- 🐦 TWITTER / X -->
