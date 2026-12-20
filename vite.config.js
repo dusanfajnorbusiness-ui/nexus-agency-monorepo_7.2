@@ -18,18 +18,18 @@ export default defineConfig({
       "@agency": path.resolve(__dirname, "./apps/agency/src"),
       "@shared": path.resolve(__dirname, "./shared/src"),
       "@settings": path.resolve(__dirname, "./shared/src"),
-      "@": path.resolve(__dirname, "./apps/agency/src")
-    }
+      "@": path.resolve(__dirname, "./apps/agency/src"),
+    },
   },
   server: {
     port: 5172,
     strictPort: true,
     host: true,
-    open: true // ⚡ AUTOMATICKY OTVORÍ PREHLIADAČ PRI ŠTARTE SERVERA
+    open: false, // 🛡️ Vypnuté auto-otváranie kvôli stabilite terminálu pod účtom dusan
   },
   build: {
     outDir: path.resolve(__dirname, "./dist"),
     emptyOutDir: true,
-    chunkSizeWarningLimit: 2000
-  }
+    chunkSizeWarningLimit: 2000,
+  },
 });

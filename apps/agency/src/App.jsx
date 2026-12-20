@@ -1,4 +1,39 @@
-﻿/* eslint-disable no-undef */
+﻿// ============================================================================
+// ⚠️ OSTRÉ IMPORTY PRE AGENCY
+// ============================================================================
+import { GlobalComponents } from "@shared/components/GlobalComponents.jsx";
+import { GlobalFooter } from "@shared/components/GlobalFooter.jsx";
+import { GlobalHamburgerMenu } from "@shared/components/GlobalHamburgerMenu.jsx";
+import { GlobalNexusDropdown } from "@shared/components/GlobalNexusDropdown.jsx";
+import { GlobalSystemsAudioPlayer } from "@shared/components/GlobalSystemsAudioPlayer.jsx";
+import { MediaDropdownMenu } from "@shared/components/MediaDropdownMenu.jsx";
+import {
+  NexusThemePropsProvider,
+  useNexusThemeProps,
+} from "@shared/components/NexusThemePropsContext.jsx";
+import { SystemLogModal } from "@shared/components/SystemLogModal.jsx";
+import PrivacyPage from "@shared/pages/PrivacyPage.jsx";
+import VopPage from "@shared/pages/VopPage.jsx";
+import { SoundFX } from "@shared/utils/SoundEngine.js";
+import {
+  Briefcase,
+  Calendar,
+  CheckCircle2,
+  ExternalLink,
+  FileText,
+  Grid,
+  Loader2,
+  LogOut,
+  Mail,
+  PhoneCall,
+  PlaySquare,
+  Settings,
+  Shield,
+  Terminal,
+  User,
+  Users,
+} from "lucide-react";
+/* eslint-disable no-undef */
 /* eslint-enable no-redeclare */
 
 // ============================================================================
@@ -8,45 +43,9 @@
 // CORE_VERSION: AGENCY-STANDALONE-V20.95
 // ============================================================================
 
-import React, { useState, useEffect } from "react";
-import { useLocation, useNavigate, Routes, Route } from "react-router-dom";
+import React, { useEffect, useState } from "react";
 import { HelmetProvider } from "react-helmet-async";
-import {
-  Shield,
-  Grid,
-  Terminal,
-  Users,
-  Calendar,
-  Settings,
-  Mail,
-  User,
-  LogOut,
-  ExternalLink,
-  Briefcase,
-  PlaySquare,
-  FileText,
-  PhoneCall,
-  Loader2,
-  CheckCircle2,
-} from "lucide-react";
-
-// ============================================================================
-// ⚠️ OSTRÉ IMPORTY PRE AGENCY
-// ============================================================================
-import { GlobalComponents } from "@shared/components/GlobalComponents.jsx";
-import { GlobalFooter } from "@shared/components/GlobalFooter.jsx";
-import { SystemLogModal } from "@shared/components/SystemLogModal.jsx";
-import { SoundFX } from "@shared/utils/SoundEngine.js";
-import PrivacyPage from "@shared/pages/PrivacyPage.jsx";
-import VopPage from "@shared/pages/VopPage.jsx";
-import { GlobalNexusDropdown } from "@shared/components/GlobalNexusDropdown.jsx";
-import { MediaDropdownMenu } from "@shared/components/MediaDropdownMenu.jsx";
-import { GlobalSystemsAudioPlayer } from "@shared/components/GlobalSystemsAudioPlayer.jsx";
-import {
-  NexusThemePropsProvider,
-  useNexusThemeProps,
-} from "@shared/components/NexusThemePropsContext.jsx";
-import { GlobalHamburgerMenu } from "@shared/components/GlobalHamburgerMenu.jsx";
+import { Route, Routes, useLocation, useNavigate } from "react-router-dom";
 
 // HLAVNÁ B2B STRÁNKA AGENTÚRY (18 SLUŽIEB + HERO + FILTRE)
 import { NexusAgencyPage } from "./pages/NexusAgencyPage.jsx";
@@ -63,7 +62,8 @@ export function App() {
 
   // Kontrola domovskej stránky pre hamburger a hero
   const currentPath = String(location?.pathname || "/");
-  const isDefaultHome = currentPath === "/" || currentPath === "/home" || currentPath === "";
+  const isDefaultHome =
+    currentPath === "/" || currentPath === "/home" || currentPath === "";
 
   // Sektorová identifikácia pre Footer a modály
   const currentSector = isDefaultHome
@@ -99,7 +99,9 @@ export function App() {
   };
 
   // 2. BLESKOVÁ SYSTÉMOVÁ INICIALIZÁCIA
-  const [systemStatus, setSystemStatus] = useState("LOADING SUPABASE MATRIX...");
+  const [systemStatus, setSystemStatus] = useState(
+    "LOADING SUPABASE MATRIX...",
+  );
   const [isInitializing, setIsInitializing] = useState(true);
 
   useEffect(() => {
@@ -338,6 +340,16 @@ export function App() {
                       />
                     }
                   />
+                  {/* Unikátna URL pre každú z 18 B2B služieb (automaticky otvorí modal) */}
+                  <Route
+                    path="/service/:serviceSlug"
+                    element={
+                      <NexusAgencyPage
+                        userState={userState}
+                        themeColor={themeColor}
+                      />
+                    }
+                  />
 
                   {/* Samostatné právne podstránky */}
                   <Route
@@ -392,7 +404,7 @@ export function App() {
               autoPromptDelay={10000}
             />
 
-             <GlobalFooter
+            <GlobalFooter
               sector={currentSector}
               tier={currentTier}
               themeColor={themeColor}

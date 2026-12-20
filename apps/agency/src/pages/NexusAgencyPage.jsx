@@ -1,9 +1,15 @@
 import { GlobalYTMediaPlayer } from "@agency/components/Agency-YT-MediaPlayer.jsx";
-import { AgencyFilters, getPrimaryCategoryKey, getTierKey } from "@agency/components/AgencyFilters.jsx";
+import {
+  AgencyFilters,
+  getPrimaryCategoryKey,
+  getTierKey,
+} from "@agency/components/AgencyFilters.jsx";
 import { AgencyHeader } from "@agency/components/AgencyHeader.jsx";
 import { AgencyServiceCard } from "@agency/components/AgencyServiceCard.jsx";
 import { AgencyServiceModal } from "@agency/components/AgencyServiceModal.jsx";
 import { SERVICES_DATA } from "@agency/data/AgencyServicesData.js";
+import MetaTags from "@shared/components/MetaTags.jsx";
+import { SEO_REGISTRY } from "@shared/data/seoRegistry.js";
 import { SoundFX } from "@shared/utils/SoundEngine.js";
 import { Globe, HelpCircle, Zap } from "lucide-react";
 /* eslint-disable no-undef */
@@ -16,7 +22,7 @@ import { Globe, HelpCircle, Zap } from "lucide-react";
 // ============================================================================
 
 import React, { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 export const NexusAgencyPage = ({
   onThemeChange,
@@ -37,10 +43,40 @@ export const NexusAgencyPage = ({
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedService, setSelectedService] = useState(null);
   const [layoutView, setLayoutView] = useState("GRID_3");
+  const { serviceSlug } = useParams();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const servicesList = useMemo(() => {
     return Object.values(SERVICES_DATA || {});
   }, []);
+
+  // 🔗 URL DEEP-LINKING SYNC (/service/:serviceSlug alebo ?srv=SRV_XX)
+  useEffect(() => {
+    const querySrv = searchParams.get("srv");
+    const targetKey = String(serviceSlug || querySrv || "")
+      .toLowerCase()
+      .trim();
+
+    if (!targetKey) {
+      setSelectedService(null);
+      return;
+    }
+
+    const found = servicesList.find(
+      (srv) =>
+        String(srv.slug || "").toLowerCase() === targetKey ||
+        String(srv.id || "").toLowerCase() === targetKey ||
+        String(srv.nodeKey || "").toLowerCase() === targetKey,
+    );
+
+    if (found) {
+      console.log(
+        `[AGENCY SEO]: Deep-link aktivoval službu ${found.id} (${found.slug})`,
+      );
+    }
+    setSelectedService(found || null);
+  }, [serviceSlug, searchParams, servicesList]);
 
   // ⚙️ PURE STATE HANDLERY (BEZ SETSEARCHPARAMS)
   const handleSubcatChange = (newCat) => {
@@ -59,12 +95,20 @@ export const NexusAgencyPage = ({
 
   const handleOpenModal = (service) => {
     SoundFX?.playClick?.();
-    setSelectedService(service || null);
+    if (!service) return;
+    setSelectedService(service);
+    const targetSlug = String(
+      service.slug || service.nodeKey || service.id || "",
+    ).trim();
+    if (targetSlug) {
+      navigate(`/service/${targetSlug}`);
+    }
   };
 
   const handleCloseModal = () => {
     SoundFX?.playClick?.();
     setSelectedService(null);
+    navigate("/");
   };
 
   const handleResetFilters = () => {
@@ -123,6 +167,34 @@ export const NexusAgencyPage = ({
 
   return (
     <div className="min-h-screen bg-[#020406] text-white font-mono selection:bg-[#00f3ff] selection:text-black relative overflow-x-hidden">
+      {/* 🚀 SEO & DYNAMICKÉ METATAGY PRE 18 SLUŽIEB */}
+      {selectedService ? (
+        <MetaTags
+          title={`${selectedService.title} | NEXUS AGENCY`}
+          description={
+            selectedService.scanDetail?.zameranieAPointa ||
+            selectedService.spoilerIntro ||
+            "B2B inžinierska služba Nexus Agency."
+          }
+          image={
+            selectedService.imageFormats?.ratio16x9 ||
+            selectedService.image ||
+            selectedService.imageUrl ||
+            SEO_REGISTRY["/"]?.ogImage
+          }
+          color={String(selectedService.color || "#00F3FF")}
+          url={`/service/${selectedService.slug || selectedService.nodeKey || selectedService.id}`}
+        />
+      ) : (
+        <MetaTags
+          title="[ NEXUS AGENCY | DIGITAL INFRASTRUCTURE ]: Digitálna Infraštruktúra & B2B IT Exekúcia"
+          description="Komerčný Work UI Space a taktická základňa Jedno-člennej IT armády. Front-end chirurgia, UI/UX audity webov, dátová organizácia a vývoj softvéru na mieru."
+          image={SEO_REGISTRY["/"]?.ogImage}
+          color="#00F3FF"
+          url="/"
+        />
+      )}
+
       {/* CYBER GRID BACKGROUND */}
       <div className="fixed inset-0 bg-[linear-gradient(to_right,#1f293715_1px,transparent_1px),linear-gradient(to_bottom,#1f293715_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0" />
 

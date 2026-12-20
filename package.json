@@ -4,7 +4,7 @@
   "version": "20.95.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --clearScreen false",
     "clean": "node -e \"import('fs').then(fs => fs.existsSync('dist') && fs.rmSync('dist', {recursive:true, force:true}));\"",
     "build": "npm run clean && vite build && node scripts/prerender-seo.mjs",
     "snap": "node scripts/prerender-seo.mjs",

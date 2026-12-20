@@ -1,4 +1,3 @@
-
 // ============================================================================
 // 👑 PROJECT NEXUS — NEXUS AGENCY (DIGITAL INFRASTRUCTURE V20.95)
 // Súbor: shared/src/data/seoRegistry.js
@@ -44,8 +43,7 @@ export const SEO_REGISTRY = {
 
   // 🏠 2. HOME UZOL ("/home")
   "/home": {
-    title:
-      "[ NEXUS AGENCY | HOME ]: Taktická Základňa & Prehľad B2B Operácií",
+    title: "[ NEXUS AGENCY | HOME ]: Taktická Základňa & Prehľad B2B Operácií",
     description:
       "Centrálny uzol agentúry Nexus Agency. Prehľad technologických kapacít, portfólio 18 inžinierskych služieb a priamy prístup k exekúcii.",
     themeColor: "#00F3FF",
@@ -83,18 +81,21 @@ export const SEO_REGISTRY = {
 
   // 📝 4. BLOG / SÉMANTICKÉ VYSIELANIE ("/blog")
   "/blog": {
-    title: "AGENCY BLOG: Technologické Analýzy & IT Architektúra | NEXUS AGENCY",
+    title:
+      "AGENCY BLOG: Technologické Analýzy & IT Architektúra | NEXUS AGENCY",
     description:
       "Inžinierske prípadové štúdie, analýzy moderných webových technológií, Ghost-Mode exekúcie a optimalizácie digitálnej infraštruktúry.",
     themeColor: "#FF1493",
     ogUrl: BLOG,
     ogType: "website",
-    ogTitle: "AGENCY BLOG: Technologické Analýzy & IT Architektúra | NEXUS AGENCY",
+    ogTitle:
+      "AGENCY BLOG: Technologické Analýzy & IT Architektúra | NEXUS AGENCY",
     ogDescription:
       "Inžinierske prípadové štúdie, analýzy technológií a optimalizácia digitálnej infraštruktúry.",
     ogImage: `${CDN_BASE}/pagesMaster/16x9_desktop/BlogPage-16x9.jpg`,
     twitterCard: "summary_large_image",
-    twitterTitle: "AGENCY BLOG: Technologické Analýzy & IT Architektúra | NEXUS AGENCY",
+    twitterTitle:
+      "AGENCY BLOG: Technologické Analýzy & IT Architektúra | NEXUS AGENCY",
     twitterDescription:
       "Inžinierske prípadové štúdie, analýzy technológií a optimalizácia digitálnej infraštruktúry.",
     twitterImage: `${CDN_BASE}/pagesMaster/16x9_desktop/BlogPage-16x9.jpg`,
@@ -121,7 +122,8 @@ export const SEO_REGISTRY = {
 
   // 🗂️ 6. ORGANIZER / THE WORKFLOW ("/organizer")
   "/organizer": {
-    title: "AGENCY ORGANIZER: Ghost-Mode Task Manager & Exekúcia | NEXUS AGENCY",
+    title:
+      "AGENCY ORGANIZER: Ghost-Mode Task Manager & Exekúcia | NEXUS AGENCY",
     description:
       "Interný a klientsky riadiaci systém pre sledovanie fáz projektov, SLA termínov doručenia a asynchrónnej hlbokej práce (Deep Work).",
     themeColor: "#FF9900",
@@ -210,5 +212,172 @@ export const SEO_REGISTRY = {
     twitterImage: `${CDN_BASE}/nexusAgency_BrandManifesto/nexus_agency_thumb_16x9.png`,
   },
 };
+
+// 🛠️ 9. AUTOMATICKÁ REGISTRÁCIA 18 B2B SLUŽIEB (/service/:slug)
+const AGENCY_SERVICES_SEO = [
+  {
+    slug: "01-uiux-diagnostika-a-audit-webu",
+    title: "01. UI/UX Diagnostika a Audit Webu | NEXUS AGENCY",
+    description:
+      "Hĺbkový PDF audit klientskeho webu. Presná identifikácia Memory Leakov, prečo návštevníci opúšťajú košík a návrh okamžitej chirurgickej nápravy.",
+    themeColor: "#00FFFF",
+    img: "servicesMaster/16x9_desktop/01-uiux-diagnostika-a-audit-webu-16x9.jpg",
+  },
+  {
+    slug: "02-front-end-chirurgia-a-uprava-kodu",
+    title: "02. Front-end Chirurgia a Úprava Kódu | NEXUS AGENCY",
+    description:
+      "Blesková oprava nefunkčného front-endu, odstránenie chýb responzivity na mobiloch a kódovanie čistých komponentov v Reacte a Tailwind CSS.",
+    themeColor: "#39FF14",
+    img: "servicesMaster/16x9_desktop/02-front-end-chirurgia-a-uprava-kodu-16x9.jpg",
+  },
+  {
+    slug: "03-excel-diagnostika-a-organizacia-dat",
+    title: "03. Excel Diagnostika a Organizácia Dát | NEXUS AGENCY",
+    description:
+      "Premena chaotických skladových zásob, faktúr a tabuliek na inteligentný, farebne kódovaný systém s automatickými vzorcami a dashboardmi.",
+    themeColor: "#BF00FF",
+    img: "servicesMaster/16x9_desktop/03-excel-diagnostika-a-organizacia-dat-16x9.jpg",
+  },
+  {
+    slug: "04-virtualna-administrativa-a-prepis-dat",
+    title: "04. Virtuálna Administratíva a Prepis Dát | NEXUS AGENCY",
+    description:
+      "Tichý asynchrónny back-office asistent. Jasne alokované hodinové bloky pre absolútne odstránenie byrokratického trenia a prepisovania údajov.",
+    themeColor: "#0044FF",
+    img: "servicesMaster/16x9_desktop/04-virtualna-administrativa-a-prepis-dat-16x9.jpg",
+  },
+  {
+    slug: "05-uprava-textov-semanticka-dekompresia",
+    title: "05. Úprava Textov (Sémantická Dekompresia) | NEXUS AGENCY",
+    description:
+      "Odstránenie balastu a vaty z firemných textov, e-mailov a prezentácií. Transformácia nečitateľného šumu na úderné, sémanticky čisté správy.",
+    themeColor: "#00FFFF",
+    img: "servicesMaster/16x9_desktop/05-uprava-textov-semanticka-dekompresia-16x9.jpg",
+  },
+  {
+    slug: "06-pisanie-prispevkov-a-predajnych-skriptov",
+    title: "06. Písanie Príspevkov a Predajných Skriptov | NEXUS AGENCY",
+    description:
+      "Písanie príspevkov pre LinkedIn, Facebook a e-mailing založených na princípoch Trojan Horse marketingu a neuromarketingovom údere na bolesť klienta.",
+    themeColor: "#FF1493",
+    img: "servicesMaster/16x9_desktop/06-pisanie-prispevkov-a-predajnych-skriptov-16x9.jpg",
+  },
+  {
+    slug: "07-ghostwriting-tvorba-e-bookov",
+    title: "07. Ghostwriting (Tvorba E-bookov a Príručiek) | NEXUS AGENCY",
+    description:
+      "Kompletné spísanie odbornej publikácie, Whitepaperu alebo predajného E-booku na kľúč podľa vašich hrubých myšlienok, poznámok alebo nahrávok.",
+    themeColor: "#FFEB3B",
+    img: "servicesMaster/16x9_desktop/07-ghostwriting-tvorba-e-bookov-16x9.jpg",
+  },
+  {
+    slug: "08-dynamicky-strih-videi-shorts-reels",
+    title: "08. Dynamický Strih Krátkych Videí (Shorts / Reels) | NEXUS AGENCY",
+    description:
+      "Dynamická postprodukcia vertikálnych videí do 60 sekúnd pre TikTok, IG Reels a YT Shorts. Kinetické titulky, zvukové efekty a agresívny rytmus.",
+    themeColor: "#FF003C",
+    img: "servicesMaster/16x9_desktop/08-dynamicky-strih-videi-shorts-reels-16x9.jpg",
+  },
+  {
+    slug: "09-codm-zombies-takticky-manual",
+    title: "09. CoDM Zombies - Taktický Manuál & Support | NEXUS AGENCY",
+    description:
+      "Kompletný herný a taktický sprievodca na kľúč pre komunity a tímy. Speedrun stratégie, loadouty, kalkulácie poškodenia a riešenie bossov.",
+    themeColor: "#FF003C",
+    img: "servicesMaster/16x9_desktop/09-codm-zombies-takticky-manual-16x9.jpg",
+  },
+  {
+    slug: "10-b2b-licencia-ffvii-ultimate-guide",
+    title: "10. B2B Licencia - FFVII Ultimate Guide | NEXUS AGENCY",
+    description:
+      "Odomknutie masívnej komerčnej B2B licencie pre herné e-ziny a portály: 300+ profesionálnych videí a sémantických textov FFVII.",
+    themeColor: "#39FF14",
+    img: "servicesMaster/16x9_desktop/10-b2b-licencia-ffvii-ultimate-guide-16x9.jpg",
+  },
+  {
+    slug: "11-b2b-licencia-ffviii-ultimate-guide",
+    title: "11. B2B Licencia - FFVIII Ultimate Guide | NEXUS AGENCY",
+    description:
+      "B2B komerčná licencia pre herné portály: kompletný sprievodca hrou Final Fantasy VIII, Junction systémom, kartovou minihrou Triple Triad a bossmi.",
+    themeColor: "#8A2BE2",
+    img: "servicesMaster/16x9_desktop/11-b2b-licencia-ffviii-ultimate-guide-16x9.jpg",
+  },
+  {
+    slug: "12-trinity-apps-rezervacia-kapacity",
+    title: "12. Trinity Apps - Rezervácia Vývojovej Kapacity | NEXUS AGENCY",
+    description:
+      "Rezervácia vývojárskeho slotu pre stavbu autonómnej multiplatformovej aplikácie na kľúč (Web PWA, Mobile, Desktop Electron) v kánone V20.",
+    themeColor: "#FFFFFF",
+    img: "servicesMaster/16x9_desktop/12-trinity-apps-rezervacia-kapacity-16x9.jpg",
+  },
+  {
+    slug: "13-nexus-franchise-license-b2b-enterprise",
+    title: "13. B2B Enterprise - Nexus Franchise License | NEXUS AGENCY",
+    description:
+      "Kompletné naklonovanie ekosystému OS Genesis (kód, databázy, 16 dimenzií, e-shop) do vašej vlastnej infraštruktúry pod vašou vlastnou značkou.",
+    themeColor: "#FFD700",
+    img: "servicesMaster/16x9_desktop/13-nexus-franchise-license-b2b-enterprise-16x9.jpg",
+  },
+  {
+    slug: "14-videos-media-explainer-a-shorts-architektura",
+    title: "14. Videos Media Explainer & Shorts Architektúra | NEXUS AGENCY",
+    description:
+      "Produkcia vysokokonverzných 16:9 Explainer videí a 9:16 vertikálnych Shorts pre maximálny organický aj platený dosah.",
+    themeColor: "#FFD700",
+    img: "servicesMaster/JS-SK_img-desktop-16x9-clean/INZERAT-14_VIDEOS-MEDIA-EXPLAINER-A-SHORTS_desktop-16x9-clean.jpg",
+  },
+  {
+    slug: "15-audios-media-podmazy-a-binauralne-tracky",
+    title: "15. Audios Media Podmazy & Binaurálne Tracky | NEXUS AGENCY",
+    description:
+      "Tvorba pohlcujúcich 180-sekundových zvukov a binaurálnych podmazov pre hlbokú prácu, meditáciu alebo podklad do reklamných videí.",
+    themeColor: "#FFD700",
+    img: "servicesMaster/JS-SK_img-desktop-16x9-clean/INZERAT-15_AUDIOS-MEDIA-A-AI-AUDIO-TRACKS_desktop-16x9-clean.jpg",
+  },
+  {
+    slug: "16-images-media-grafika-a-bot-avatary",
+    title: "16. Images Media Grafika & Bot Avatary | NEXUS AGENCY",
+    description:
+      "Generovanie a chirurgické úpravy 21 CyberTech Bot Avatarov a značkových vizuálov pre váš ekosystém.",
+    themeColor: "#FFD700",
+    img: "servicesMaster/JS-SK_img-desktop-16x9-clean/INZERAT-16_IMAGES-MEDIA-A-20X-BOT-AVATARS_desktop-16x9-clean.jpg",
+  },
+  {
+    slug: "17-documents-media-inzinierske-reporty",
+    title: "17. Documents Media Inžinierske Reporty | NEXUS AGENCY",
+    description:
+      "Kompilácia a vizuálna úprava 69x PDF kódexov, technických manuálov a inžinierskych reportov.",
+    themeColor: "#FFD700",
+    img: "servicesMaster/JS-SK_img-desktop-16x9-clean/INZERAT-17_DOCUMENTS-MEDIA-A-INZINIERSKE-REPORTY_desktop-16x9-clean.jpg",
+  },
+  {
+    slug: "18-apps-media-cloud-konfiguracie-a-sysadmin",
+    title: "18. Apps Media Cloud Konfigurácie & Sysadmin | NEXUS AGENCY",
+    description:
+      "Nasadenie aplikácií na Vercel, Supabase backend konfigurácia a prípadná kompilácia PWA/EXE aplikácií.",
+    themeColor: "#FFD700",
+    img: "servicesMaster/JS-SK_img-desktop-16x9-clean/INZERAT-18_APPS-MEDIA-A-WAITLIST-ALOKACIA_desktop-16x9-clean.jpg",
+  },
+];
+
+AGENCY_SERVICES_SEO.forEach((srv) => {
+  const fullImg = `${CDN_BASE}/${srv.img}`;
+  const fullUrl = `${AGENCY_URL}/service/${srv.slug}`;
+  SEO_REGISTRY[`/service/${srv.slug}`] = {
+    title: srv.title,
+    description: srv.description,
+    themeColor: srv.themeColor,
+    ogUrl: fullUrl,
+    ogType: "website",
+    ogTitle: srv.title,
+    ogDescription: srv.description,
+    ogImage: fullImg,
+    twitterCard: "summary_large_image",
+    twitterTitle: srv.title,
+    twitterDescription: srv.description,
+    twitterImage: fullImg,
+  };
+});
 
 export default SEO_REGISTRY;
